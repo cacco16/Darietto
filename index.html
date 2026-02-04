@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dario Pelato</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .circle {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+
+        .circle.hidden {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        .message-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-container.active {
+            display: flex;
+        }
+
+        .message {
+            font-size: clamp(3rem, 12vw, 10rem);
+            font-weight: 900;
+            color: #ff69b4;
+            text-shadow: 
+                0 0 10px #ff1493,
+                0 0 20px #ff69b4,
+                0 0 30px #ff1493,
+                0 0 40px #ff69b4;
+            animation: glow 1.5s ease-in-out infinite alternate;
+            text-align: center;
+            z-index: 5;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px #ff1493,
+                    0 0 20px #ff69b4,
+                    0 0 30px #ff1493,
+                    0 0 40px #ff69b4;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #ff1493,
+                    0 0 30px #ff69b4,
+                    0 0 40px #ff1493,
+                    0 0 50px #ff69b4,
+                    0 0 60px #ff1493;
+            }
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            font-size: 2rem;
+            animation: twinkle 2s ease-in-out infinite, float 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.3); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cerchio bianco -->
+    <div class="circle" id="circle" onclick="showMessage()"></div>
+
+    <!-- Messaggio nascosto -->
+    <div class="message-container" id="messageContainer">
+        <div class="stars-container" id="starsContainer"></div>
+        <div class="message">DARIO PELATO</div>
+    </div>
+
+    <script>
+        function showMessage() {
+            // Nascondi il cerchio
+            document.getElementById('circle').classList.add('hidden');
+            
+            // Mostra il messaggio
+            document.getElementById('messageContainer').classList.add('active');
+            
+            // Genera le stelline
+            generateStars();
+        }
+
+        function generateStars() {
+            const container = document.getElementById('starsContainer');
+            const starEmojis = ['⭐', '✨', '🌟', '💫'];
+            
+            // Crea 30 stelline random
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+                    
+                    // Posizione random
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    
+                    // Delay animazione random
+                    star.style.animationDelay = Math.random() * 2 + 's';
+                    
+                    container.appendChild(star);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
